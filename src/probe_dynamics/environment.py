@@ -10,6 +10,7 @@ from probe_dynamics.config import Device
 DEPENDENCIES = (
     "transformers",
     "datasets",
+    "huggingface-hub",
     "numpy",
     "pandas",
     "scikit-learn",

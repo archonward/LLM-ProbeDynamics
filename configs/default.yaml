@@ -3,4 +3,9 @@ device: auto
 data_dir: ../data
 artifact_dir: ../artifacts
 log_dir: ../logs
-model_id: Qwen/Qwen2.5-1.5B-Instruct
+model_id: HuggingFaceTB/SmolLM2-135M-Instruct
+model_revision: 12fd25f77366fa6b3b4b768ec3050bf629380bac
+model_cache_dir: ../.cache/huggingface/hub
+model_dtype: float32
+max_new_tokens: 32
+local_files_only: false

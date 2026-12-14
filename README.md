@@ -2,8 +2,8 @@
 
 This project investigates whether linear probes of language model hidden states can
 still distinguish correct from incorrect answers as model calibration changes
-during post-training. The repository currently covers M1.1, repository and
-environment setup.
+during post-training. M1.2 adds pinned SmolLM2 CPU inference and an exploratory
+model suitability pilot.
 
 ## CPU setup and verification
 
@@ -36,8 +36,31 @@ CUDA request produces an error if the installed PyTorch cannot access a GPU.
 Relative directory paths are resolved from the YAML file's directory. Set
 `data_dir`, `artifact_dir`, and `log_dir` to absolute paths in a local YAML
 file to use cluster scratch storage. Local files named `*.local.yaml` are
-ignored by Git. The loader does not create the directories. `model_id` is
-metadata only in M1.1.
+ignored by Git. The loader does not create the directories. The default model
+configuration uses `HuggingFaceTB/SmolLM2-135M-Instruct`, a single immutable
+`model_revision` for both model and tokenizer, `model_dtype: float32` and
+`max_new_tokens: 32`. Set `model_cache_dir` to move the weights cache, or
+set `local_files_only: true` to use existing model and pilot data files.
+
+## M1.2 experiments
+
+Run these commands separately from the unit tests. On the first run, the smoke
+test downloads the pinned model and tokenizer. The pilot downloads ARC-Easy
+validation and the PIQA authors' validation questions and labels. The default
+paths for weights, data and JSON reports are ignored by Git.
+
+```sh
+uv run --locked python scripts/smoke_test_model.py
+uv run --locked python scripts/smoke_test_model.py --local-files-only --output artifacts/m1.2-smoke-offline.json
+uv run --locked python scripts/evaluate_suitability.py
+```
+
+Both scripts accept `--config`, `--output`, `--local-files-only` and
+`--cpu-threads` (default 4). The default output files are
+`artifacts/m1.2-smoke.json` and `artifacts/m1.2-suitability.json`. The pilot
+reports confidence conditional on the displayed choices. See the
+[protocol](docs/research_protocol.md) for scoring and dataset provenance and the
+[experiment log](docs/experiment_log.md) for results.
 
 ## Reproducibility
 
@@ -70,4 +93,4 @@ scratch paths for data, artifacts, logs and any future Hugging Face cache
 - [Provisional protocol](docs/research_protocol.md)
 - [Literature register](docs/literature.md)
 - [Milestone roadmap](docs/roadmap.md)
-- [Experiment log template](docs/experiment_log.md)
+- [Experiment log and template](docs/experiment_log.md)

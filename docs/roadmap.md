@@ -3,10 +3,10 @@
 | Milestone | Scope | Status |
 | --- | --- | --- |
 | M0 | Preliminary literature review | Complete |
-| M1.1 | Repository and environment setup | Current milestone |
-| M1.2 | Model loading and inference verification | Planned after review of M1.1 |
-| M1.3 | Hidden-state extraction | Planned |
-| M1.4 | Dataset and checkpoint audit | Planned |
+| M1.1 | Repository and environment setup | Accepted |
+| M1.2 | SmolLM2 loading, inference verification and suitability pilot | Complete. Pilot inconclusive |
+| M1.3 | Hidden-state extraction | Planned after review of M1.2 |
+| M1.4 | Dataset and checkpoint audit, including intermediate SmolLM2 revisions | Planned |
 | M2 | Behavioural baseline | Planned |
 | M3 | Correctness probing | Planned |
 | M4 | Cross-checkpoint analysis | Planned |

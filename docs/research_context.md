@@ -51,3 +51,14 @@ Hidden activations are measurable numerical representations. Probe results
 quantify predictive association for a particular model, dataset and feature
 choice. Claims about consciousness, intentions, or causal use of a feature
 fall outside the scope of this evaluation.
+
+## Preliminary model selection
+
+SmolLM2-135M-Instruct replaces Qwen2.5-1.5B-Instruct for M1.2. Its smaller
+parameter count makes CPU verification and future repeated fine-tuning runs
+more feasible. The official release provides native Transformers support
+and reports benchmark results that motivated the exploratory pilot. The
+availability of intermediate checkpoints from a common post-training
+lineage remains to be investigated in M1.4. SmolLM2-360M-Instruct is a
+possible fallback requiring separate approval.
+[SmolLM2 model card](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct)
