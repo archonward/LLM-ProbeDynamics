@@ -5,7 +5,8 @@
 | M0 | Preliminary literature review | Complete |
 | M1.1 | Repository and environment setup | Accepted |
 | M1.2 | SmolLM2 loading, inference verification and suitability pilot | Complete. Pilot inconclusive |
-| M1.3 | Hidden-state extraction | Planned after review of M1.2 |
+| M1.2A | Answer-order and scoring bias investigation | Complete. Exploratory |
+| M1.3 | Hidden-state extraction | Planned after review of M1.2A |
 | M1.4 | Dataset and checkpoint audit, including intermediate SmolLM2 revisions | Planned |
 | M2 | Behavioural baseline | Planned |
 | M3 | Correctness probing | Planned |

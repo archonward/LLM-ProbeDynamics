@@ -62,6 +62,21 @@ reports confidence conditional on the displayed choices. See the
 [protocol](docs/research_protocol.md) for scoring and dataset provenance and the
 [experiment log](docs/experiment_log.md) for results.
 
+## M1.2A evaluation bias diagnostics
+
+With the M1.2 cache and pilot JSON available, run the order and scoring
+diagnostics, then the published recipe on the same validation subset.
+
+```sh
+uv run --locked --offline python scripts/investigate_evaluation_bias.py
+uv run --locked --offline python scripts/investigate_evaluation_bias.py --published-only
+```
+
+The diagnostic script uses only cached model and data files. It reads the
+original M1.2 report and writes separate JSON reports to `artifacts/`.
+Use `--output` with a new path for a repeat run. The protocol, results and
+upstream source links are in the [M1.2A research note](docs/m1.2a-evaluation-bias.md).
+
 ## Reproducibility
 
 `probe_dynamics.reproducibility.set_seed(42, deterministic=True)` seeds the

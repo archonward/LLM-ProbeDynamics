@@ -75,6 +75,21 @@ The per-question scores, probabilities and timings are in the local
 `artifacts/m1.2-suitability.json` report. The [README](../README.md) gives the
 commands to reproduce it.
 
+## M1.2A evaluation bias investigation
+
+- **Date** 2026-12-14 (Singapore). Same pinned SmolLM2 checkpoint and 400
+  validation questions as M1.2.
+- **Finding** PIQA kept the displayed label for 198 of 200 questions after
+  reversal and changed the selected answer on 198. ARC-Easy changed answers
+  on 167 of 200 questions after permutation. Scoring the visible option text
+  still gave near-chance accuracy under the exact-text prompt.
+- **Published recipe subset** ARC-Easy reached 46.0% and PIQA 65.5% with
+  zero-shot, character-normalised answer likelihood and hidden choices.
+  The evidence supports evaluation sensitivity and leaves the model's
+  broader competence unresolved.
+- **Records** [Protocol, source audit and results](m1.2a-evaluation-bias.md).
+  [Machine-readable summary](m1.2a-results.json).
+
 ## Template
 
 Copy this template for each future experiment. Keep the run configuration and
