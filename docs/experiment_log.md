@@ -90,6 +90,58 @@ commands to reproduce it.
 - **Records** [Protocol, source audit and results](m1.2a-evaluation-bias.md).
   [Machine-readable summary](m1.2a-results.json).
 
+## M1.3 held-out suitability and activation smoke test
+
+- **Date** 2026-12-17 (Singapore). SmolLM2-135M-Instruct and tokenizer at
+  `12fd25f77366fa6b3b4b768ec3050bf629380bac`, float32 on Windows CPU.
+- **Sample** 200 fresh validation questions per dataset, seed 43. The sample
+  shares neither IDs nor exact normalized question-and-option contents
+  with the M1.2 pilot. The scoring and gate criteria were committed before
+  inference. [Frozen question IDs and protocol](m1.3-held-out-question-ids.json)
+
+| Dataset | Letter correct / incorrect | Letter accuracy (95% Wilson CI) | Published correct / incorrect | Published accuracy (95% Wilson CI) | Paired gain (95% bootstrap CI) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ARC-Easy | 53 / 147 | 26.5% (20.9–33.0%) | 73 / 127 | 36.5% (30.1–43.4%) | +10.0 pp (+1.0–19.0 pp) |
+| PIQA | 105 / 95 | 52.5% (45.6–59.3%) | 130 / 70 | 65.0% (58.2–71.3%) | +12.5 pp (+2.5–22.5 pp) |
+
+Both published-recipe results cleared the frozen gate. Nominal chance was
+24.975% for ARC-Easy and 50.0% for PIQA. There were zero failed evaluations.
+
+| Dataset | Letter scorer distribution | Published scorer distribution by original position |
+| --- | --- | --- |
+| ARC-Easy | A 3, B 135, C 2, D 59, E 1 | A 39, B 41, C 56, D 64, E 0 |
+| PIQA | A 3, B 197 | A 108, B 92 |
+
+Both paired intervals were above zero. ARC-Easy published-recipe accuracy
+was 9.5 points lower on this sample than on the exploratory pilot. The
+held-out comparison concerns two validation subsets and one checkpoint.
+The paired intervals describe question-sampling uncertainty under these
+protocols. Per-question rankings and margins are in
+`artifacts/m1.3-held-out.json`. [Machine-readable summary](m1.3-results.json)
+
+### Activation smoke results
+
+The run extracted 20 questions per dataset at block depths 1, 5, 10, 15, 20,
+25 and 30. The full native output contained 31 tensors, each shaped
+`[1, sequence length, 576]`. The runtime check matched entry 0 to the
+embedding output, entries 1–29 to the corresponding block outputs, and
+entry 30 to final RMSNorm. Each float32 array has shape `[40, 7, 576]`.
+All 80 representations were finite, detached and identical element by
+element on repetition. All 121 candidate scores were identical with
+hidden-state capture enabled and disabled. NPZ and JSON reload verified
+array and sample-ID alignment with pickle disabled.
+
+For `ARC-Easy/Mercury_7122448`, the selected candidate was D and the
+reference was B. The question-only feature used zero-based token position
+57 (ID 9531). The selected-answer feature used position 63 (ID 5430),
+with answer continuation starting at position 58. Across the full smoke
+sample, 21 of 40 selected candidates were incorrect. The arrays and
+token-level metadata are local at `artifacts/m1.3-activations/`.
+
+The smoke test establishes extraction and alignment on a fixed CPU subset.
+Predictive association with correctness and cross-checkpoint behavior
+remain open. [Indexing and representation protocol](research_protocol.md)
+
 ## Template
 
 Copy this template for each future experiment. Keep the run configuration and

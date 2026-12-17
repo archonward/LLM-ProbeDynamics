@@ -77,6 +77,35 @@ original M1.2 report and writes separate JSON reports to `artifacts/`.
 Use `--output` with a new path for a repeat run. The protocol, results and
 upstream source links are in the [M1.2A research note](docs/m1.2a-evaluation-bias.md).
 
+## M1.3 held-out evaluation and activation smoke test
+
+Run from the repository root with the pinned M1.2 model and validation
+datasets in the local cache.
+
+```sh
+uv sync --locked
+uv run --locked --offline python scripts/evaluate_held_out.py
+uv run --locked --offline python scripts/smoke_test_activations.py
+uv run --locked --offline ruff check .
+uv run --locked --offline ruff format --check .
+uv run --locked --offline pytest -q
+```
+
+The suitability script reads the committed held-out manifest and saves
+`artifacts/m1.3-held-out.json`. Use `--output` for a fresh report path. The
+activation script requires a passing report, accepts a custom path via
+`--held-out` and saves the JSON and
+compressed NPZ bundle in `artifacts/m1.3-activations/`. Use `--output-dir`
+for a fresh bundle, `--layers` followed by one-based block depths to choose
+specific layers, or `--all-layers` for the 30 block depths.
+
+The NPZ uses a Unicode `sample_ids` array and two float32 arrays,
+`question_only` and `selected_answer`. Both arrays use
+`[question, block depth, hidden dimension]` order and match the JSON rows
+by sample ID. JSON records zero-based token positions and token IDs for
+both representations. See the [research protocol](docs/research_protocol.md)
+and [experiment log](docs/experiment_log.md).
+
 ## Reproducibility
 
 `probe_dynamics.reproducibility.set_seed(42, deterministic=True)` seeds the

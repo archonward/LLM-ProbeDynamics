@@ -1,0 +1,390 @@
+{
+  "freeze_commit": "7b488290e989908ff3d1eb1bc8d8d8d073faf556",
+  "model": {
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "tokenizer_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "architecture": "LlamaForCausalLM",
+    "parameter_count": 134515008,
+    "transformer_layers": 30,
+    "hidden_size": 576,
+    "vocab_size": 49152,
+    "device": "cpu",
+    "dtype": "torch.float32"
+  },
+  "protocol": {
+    "baseline_commit": "d773974651bd0067d2b2bde9ffd3c9d3a07f4807",
+    "pilot_commit": "dfc0f1a7ad3d3224ecc7b1f69941a6fc13d30450",
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "sampling_seed": 43,
+    "sample_size_per_dataset": 200,
+    "sampling": "Python Random(43).sample independently on each split after filtering pilot IDs, then sorted by row index",
+    "activation_sample": "first 20 frozen rows by original dataset order per dataset",
+    "bootstrap_seed": 4301,
+    "bootstrap_resamples": 10000,
+    "bootstrap_interval": "95% percentile interval for published minus letter accuracy, resampling paired questions",
+    "accuracy_interval": "95% Wilson",
+    "scoring": {
+      "few_shot": 0,
+      "letter_instruction": "Choose the best answer. Reply with only the letter of your choice.",
+      "letter_scoring": "original M1.2 prompt and next-token answer-letter logits",
+      "published_prompt": "Question: {question}\nAnswer: inside the pinned chat template, with choices hidden",
+      "published_scoring": "M1.2A character-normalised log likelihood, with assistant-marker trailing whitespace and one space before verbatim answer text",
+      "tie_break": "first candidate in original option order"
+    },
+    "gate": {
+      "required_datasets": [
+        "ARC-Easy",
+        "PIQA"
+      ],
+      "min_accuracy_margin_above_chance": 0.05,
+      "wilson_lower_bound_must_exceed_chance": true,
+      "max_failed_evaluations": 0
+    }
+  },
+  "activation_gate_pass": true,
+  "datasets": {
+    "ARC-Easy": {
+      "source": {
+        "dataset": "allenai/ai2_arc",
+        "config": "ARC-Easy",
+        "revision": "210d026faf9955653af8916fad021475a3f00453",
+        "split": "validation",
+        "split_size": 570
+      },
+      "nominal_chance": 0.24975000000000003,
+      "summaries": {
+        "letters": {
+          "evaluated": 200,
+          "correct": 53,
+          "incorrect": 147,
+          "accuracy": 0.265,
+          "accuracy_wilson_95": [
+            0.2086815414710911,
+            0.3301757619262242
+          ],
+          "label_counts": {
+            "A": 3,
+            "B": 135,
+            "C": 2,
+            "D": 59,
+            "E": 1
+          },
+          "original_position_counts": {
+            "1": 3,
+            "2": 135,
+            "3": 2,
+            "4": 59,
+            "5": 1
+          }
+        },
+        "published": {
+          "evaluated": 200,
+          "correct": 73,
+          "incorrect": 127,
+          "accuracy": 0.365,
+          "accuracy_wilson_95": [
+            0.301405264649268,
+            0.433682973472594
+          ],
+          "label_counts": {
+            "A": 39,
+            "B": 41,
+            "C": 56,
+            "D": 64
+          },
+          "original_position_counts": {
+            "1": 39,
+            "2": 41,
+            "3": 56,
+            "4": 64
+          }
+        }
+      },
+      "paired": {
+        "paired_questions": 200,
+        "same_semantic_answer": 57,
+        "changed_semantic_answer": 143,
+        "same_semantic_answer_rate": 0.285,
+        "changed_semantic_answer_rate": 0.715,
+        "same_label": 57,
+        "same_label_rate": 0.285,
+        "correctness_transitions": {
+          "correct_to_correct": 20,
+          "correct_to_incorrect": 33,
+          "incorrect_to_correct": 53,
+          "incorrect_to_incorrect": 94
+        },
+        "accuracy_difference": 0.1,
+        "accuracy_difference_bootstrap_95": [
+          0.01,
+          0.19
+        ]
+      },
+      "gate_pass": true,
+      "failures": []
+    },
+    "PIQA": {
+      "source": {
+        "dataset": "ybisk/piqa",
+        "config": "plain_text",
+        "revision": "2e8ac2dffd59bac8c3c6714948f4c551a0848bb0",
+        "source_repository": "ybisk/ybisk.github.io",
+        "source_revision": "21edab439af693b961be2f069e8690a88d3b4e37",
+        "split": "validation",
+        "split_size": 1838
+      },
+      "nominal_chance": 0.5,
+      "summaries": {
+        "letters": {
+          "evaluated": 200,
+          "correct": 105,
+          "incorrect": 95,
+          "accuracy": 0.525,
+          "accuracy_wilson_95": [
+            0.4559739601468475,
+            0.5930837735342891
+          ],
+          "label_counts": {
+            "A": 3,
+            "B": 197
+          },
+          "original_position_counts": {
+            "1": 3,
+            "2": 197
+          }
+        },
+        "published": {
+          "evaluated": 200,
+          "correct": 130,
+          "incorrect": 70,
+          "accuracy": 0.65,
+          "accuracy_wilson_95": [
+            0.5816346433604008,
+            0.7127117587264192
+          ],
+          "label_counts": {
+            "A": 108,
+            "B": 92
+          },
+          "original_position_counts": {
+            "1": 108,
+            "2": 92
+          }
+        }
+      },
+      "paired": {
+        "paired_questions": 200,
+        "same_semantic_answer": 93,
+        "changed_semantic_answer": 107,
+        "same_semantic_answer_rate": 0.465,
+        "changed_semantic_answer_rate": 0.535,
+        "same_label": 93,
+        "same_label_rate": 0.465,
+        "correctness_transitions": {
+          "correct_to_correct": 64,
+          "correct_to_incorrect": 41,
+          "incorrect_to_correct": 66,
+          "incorrect_to_incorrect": 29
+        },
+        "accuracy_difference": 0.125,
+        "accuracy_difference_bootstrap_95": [
+          0.025,
+          0.225
+        ]
+      },
+      "gate_pass": true,
+      "failures": []
+    }
+  },
+  "activations": {
+    "model": {
+      "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "tokenizer_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "architecture": "LlamaForCausalLM",
+      "parameter_count": 134515008,
+      "transformer_layers": 30,
+      "hidden_size": 576,
+      "vocab_size": 49152,
+      "device": "cpu",
+      "dtype": "torch.float32"
+    },
+    "environment": {
+      "python_version": "3.11.17",
+      "operating_system": "Windows-10-10.0.26300-SP0",
+      "pytorch_version": "2.15.0+cpu",
+      "transformers_version": "5.27.1",
+      "cuda_available": false,
+      "cuda_version": null,
+      "gpu_count": 0,
+      "gpu_names": [],
+      "selected_device": "cpu",
+      "dependencies": {
+        "transformers": "5.27.1",
+        "datasets": "5.2.0",
+        "huggingface-hub": "2.7.0",
+        "numpy": "2.4.6",
+        "pandas": "3.1.2",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.17.1",
+        "matplotlib": "3.11.2",
+        "pyyaml": "6.0.4"
+      }
+    },
+    "cpu_threads": 4,
+    "block_depths": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "array_shape": [
+      40,
+      7,
+      576
+    ],
+    "array_dtype": "float32",
+    "indexing_verification": {
+      "hidden_state_count": 31,
+      "embedding_matches_index_zero": true,
+      "intermediate_block_indices_verified": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "final_index_matches_final_rmsnorm": true,
+      "final_index_max_abs_difference_from_raw_block": 297.119384765625
+    },
+    "repeatability": {
+      "elementwise_equal": true,
+      "representations_repeated": 80
+    },
+    "candidate_score_verification": {
+      "compared_candidates": 121,
+      "rank_score_atol": 1e-05,
+      "sum_log_likelihood_atol": 0.0001,
+      "max_abs_rank_score_difference": 0.0,
+      "max_abs_sum_log_likelihood_difference": 0.0
+    },
+    "incorrect_predictions_in_smoke_sample": 21,
+    "example_metadata": {
+      "sample_id": "ARC-Easy/Mercury_7122448",
+      "dataset": "ARC-Easy",
+      "dataset_revision": "210d026faf9955653af8916fad021475a3f00453",
+      "question_id": "Mercury_7122448",
+      "dataset_row": 3,
+      "reference_index": 1,
+      "selected_index": 3,
+      "correct": false,
+      "candidate_scores": [
+        {
+          "token_count": 6,
+          "sum_log_likelihood": -22.83254051208496,
+          "mean_log_likelihood": -3.8054234186808267,
+          "character_count": 23,
+          "char_normalised_log_likelihood": -0.9927191526993461
+        },
+        {
+          "token_count": 6,
+          "sum_log_likelihood": -19.97591209411621,
+          "mean_log_likelihood": -3.3293186823527017,
+          "character_count": 29,
+          "char_normalised_log_likelihood": -0.6888245549695245
+        },
+        {
+          "token_count": 6,
+          "sum_log_likelihood": -25.783151626586914,
+          "mean_log_likelihood": -4.297191937764485,
+          "character_count": 30,
+          "char_normalised_log_likelihood": -0.8594383875528971
+        },
+        {
+          "token_count": 6,
+          "sum_log_likelihood": -23.450439453125,
+          "mean_log_likelihood": -3.9084065755208335,
+          "character_count": 38,
+          "char_normalised_log_likelihood": -0.6171168277138158
+        }
+      ],
+      "top_two_margin": 0.07170772725570873,
+      "question_only": {
+        "token_position": 57,
+        "token_id": 9531,
+        "hidden_state_indices": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "hidden_state_count": 31,
+        "native_entry_shape": [
+          1,
+          58,
+          576
+        ],
+        "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "includes_selected_answer": false
+      },
+      "selected_answer": {
+        "token_position": 63,
+        "token_id": 5430,
+        "hidden_state_indices": [
+          1,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "hidden_state_count": 31,
+        "native_entry_shape": [
+          1,
+          64,
+          576
+        ],
+        "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+        "includes_selected_answer": true
+      },
+      "answer_continuation_start": 58
+    },
+    "artifact_sha256": {
+      "metadata.json": "f07ce0c72c99f9fb705b00c1795ab28caf0c713a2ab36aff249bd384e4865055",
+      "representations.npz": "c03c659340c3c5781cc96e484875e80a29d7ab90d2110731c488a8f69ba585b8"
+    }
+  }
+}

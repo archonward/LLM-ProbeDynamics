@@ -98,19 +98,25 @@ def score_content(loaded: LoadedModel, question: str, options: list[str]) -> lis
     return [score_continuation(loaded, prefix, text.strip()) for text in options]
 
 
+def published_prompt(loaded: LoadedModel, question: str) -> str:
+    return render_chat(loaded.tokenizer, f"Question: {question}\nAnswer:")
+
+
+def published_answer_parts(rendered: str, text: str) -> tuple[str, str]:
+    prefix = rendered.rstrip()
+    # LightEval moves trailing context whitespace into the scored continuation.
+    return prefix, rendered[len(prefix) :] + " " + text
+
+
 def score_published_recipe(
     loaded: LoadedModel, question: str, options: list[str]
 ) -> list[dict]:
     """Apply the published LightEval chat and character-normalisation recipe."""
-    rendered = render_chat(loaded.tokenizer, f"Question: {question}\nAnswer:")
-    prefix = rendered.rstrip()
-    trailing = rendered[len(prefix) :]
+    rendered = published_prompt(loaded, question)
     candidates = []
     for text in options:
-        # LightEval moves trailing context whitespace into the scored continuation.
-        scored = score_continuation(
-            loaded, prefix, trailing + " " + text, published=True
-        )
+        prefix, continuation = published_answer_parts(rendered, text)
+        scored = score_continuation(loaded, prefix, continuation, published=True)
         candidates.append(
             {
                 **scored,

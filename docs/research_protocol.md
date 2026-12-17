@@ -51,6 +51,64 @@ both accuracies are at or below chance, neither dataset has label balance,
 or confidence variation fails the criterion. Other mixed results are
 inconclusive.
 
+## M1.3 held-out suitability protocol
+
+The frozen sample contains 200 ARC-Easy and 200 PIQA validation questions,
+sampled separately with Python `Random(43)` after excluding the M1.2 IDs.
+Each sample is scored in original dataset row order. The M1.2 answer-letter
+scorer and the zero-shot M1.2A published recipe use the same pinned
+SmolLM2 checkpoint. The latter ranks candidate continuations by summed
+conditional log likelihood divided by the candidate's character count.
+This ranking score and its top-two margin are uncalibrated. Per-question
+reports retain raw scores, predictions and correctness labels.
+
+Report individual accuracies with 95% Wilson intervals and the paired
+published-minus-letter accuracy difference with a 95% percentile bootstrap
+interval. Use 10,000 question-pair resamples, with NumPy's generator seeded
+with 4301 independently per dataset. The pre-scoring gate requires a
+published-score accuracy margin of at least five percentage points above
+nominal guessing, a Wilson lower bound above chance, and zero failures on
+both datasets. The frozen data and criteria are recorded in commit
+`7b488290e989908ff3d1eb1bc8d8d8d073faf556`.
+[Held-out question IDs and frozen protocol](m1.3-held-out-question-ids.json)
+
+## M1.3 activation extraction protocol
+
+Use the first 20 frozen rows per dataset, in original dataset order, as
+infrastructure samples. For the pinned Llama implementation, the full
+Transformers 5.27.1 tuple contains the input embeddings at index 0, block
+outputs at indices 1 through 29, and the final RMSNorm output at index 30.
+Depth 30 is therefore represented by the normalized final stream. The
+initial depths 1, 5, 10, 15, 20, 25 and 30 map to the same tuple indices.
+Request those indices using native selective capture. A separate full-tuple
+check observes embedding, decoder block and normalization outputs.
+[Pinned Llama implementation](https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/models/llama/modeling_llama.py)
+[Pinned Transformers capture implementation](https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/utils/output_capturing.py)
+
+- **Question-only.** Take the last valid token of the exact published
+  scoring prefix, which ends at the assistant marker. LightEval moves
+  the marker's trailing whitespace into the scored continuation. Candidate
+  text and reference labels are absent from this input. This representation
+  may carry information about the difficulty of the question.
+- **Selected answer.** Choose the highest-scoring candidate, with the
+  first option breaking ties. Teacher-force the exact scored token sequence
+  and take the last valid continuation token. The resulting vector includes
+  the model-selected answer, including incorrect predictions. Reference
+  labels are recorded separately. This feature supports post-answer
+  monitoring.
+
+The extractor handles one sequence per forward pass and can trim right
+padding using a prefix attention mask. The smoke test uses unpadded inputs
+and compares candidate scores with and without hidden-state capture at
+absolute tolerances of `1e-5` for character-normalised scores and `1e-4`
+for summed log likelihood. It stores only the final-token float32 vectors
+at the requested depths.
+
+Representations describe the model's computation at a particular token.
+Later probes can test predictive associations with correctness. Causal
+claims require separate evidence. All 400 held-out question IDs, including
+the 40 activation samples, are excluded from future confirmatory test sets.
+
 ## Planned confirmatory research
 
 1. Evaluate model accuracy and confidence on the same questions at each
