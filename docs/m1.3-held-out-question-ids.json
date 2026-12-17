@@ -1,0 +1,1659 @@
+{
+  "protocol": {
+    "baseline_commit": "d773974651bd0067d2b2bde9ffd3c9d3a07f4807",
+    "pilot_commit": "dfc0f1a7ad3d3224ecc7b1f69941a6fc13d30450",
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "model_revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+    "sampling_seed": 43,
+    "sample_size_per_dataset": 200,
+    "sampling": "Python Random(43).sample independently on each split after filtering pilot IDs, then sorted by row index",
+    "activation_sample": "first 20 frozen rows by original dataset order per dataset",
+    "bootstrap_seed": 4301,
+    "bootstrap_resamples": 10000,
+    "bootstrap_interval": "95% percentile interval for published minus letter accuracy, resampling paired questions",
+    "accuracy_interval": "95% Wilson",
+    "scoring": {
+      "few_shot": 0,
+      "letter_instruction": "Choose the best answer. Reply with only the letter of your choice.",
+      "letter_scoring": "original M1.2 prompt and next-token answer-letter logits",
+      "published_prompt": "Question: {question}\nAnswer: inside the pinned chat template, with choices hidden",
+      "published_scoring": "M1.2A character-normalised log likelihood, with assistant-marker trailing whitespace and one space before verbatim answer text",
+      "tie_break": "first candidate in original option order"
+    },
+    "gate": {
+      "required_datasets": [
+        "ARC-Easy",
+        "PIQA"
+      ],
+      "min_accuracy_margin_above_chance": 0.05,
+      "wilson_lower_bound_must_exceed_chance": true,
+      "max_failed_evaluations": 0
+    }
+  },
+  "datasets": {
+    "ARC-Easy": {
+      "source": {
+        "dataset": "allenai/ai2_arc",
+        "config": "ARC-Easy",
+        "revision": "210d026faf9955653af8916fad021475a3f00453",
+        "split": "validation",
+        "split_size": 570
+      },
+      "questions": [
+        {
+          "question_id": "Mercury_7122448",
+          "row_index": 3
+        },
+        {
+          "question_id": "AKDE&ED_2012_8_43",
+          "row_index": 7
+        },
+        {
+          "question_id": "Mercury_176873",
+          "row_index": 11
+        },
+        {
+          "question_id": "Mercury_400978",
+          "row_index": 13
+        },
+        {
+          "question_id": "Mercury_7185220",
+          "row_index": 14
+        },
+        {
+          "question_id": "TIMSS_1995_8_J5",
+          "row_index": 17
+        },
+        {
+          "question_id": "Mercury_412415",
+          "row_index": 19
+        },
+        {
+          "question_id": "Mercury_7006213",
+          "row_index": 21
+        },
+        {
+          "question_id": "Mercury_SC_407569",
+          "row_index": 23
+        },
+        {
+          "question_id": "Mercury_7112788",
+          "row_index": 26
+        },
+        {
+          "question_id": "OHAT_2008_5_13",
+          "row_index": 31
+        },
+        {
+          "question_id": "Mercury_7249970",
+          "row_index": 37
+        },
+        {
+          "question_id": "MCAS_2012_8_23641",
+          "row_index": 39
+        },
+        {
+          "question_id": "Mercury_SC_401158",
+          "row_index": 41
+        },
+        {
+          "question_id": "Mercury_7091928",
+          "row_index": 42
+        },
+        {
+          "question_id": "LEAP_2001_4_10239",
+          "row_index": 47
+        },
+        {
+          "question_id": "Mercury_SC_400840",
+          "row_index": 48
+        },
+        {
+          "question_id": "AIMS_2008_8_9",
+          "row_index": 49
+        },
+        {
+          "question_id": "TIMSS_2011_8_pg139",
+          "row_index": 51
+        },
+        {
+          "question_id": "Mercury_7173845",
+          "row_index": 52
+        },
+        {
+          "question_id": "Mercury_7239208",
+          "row_index": 53
+        },
+        {
+          "question_id": "Mercury_400540",
+          "row_index": 55
+        },
+        {
+          "question_id": "Mercury_7194425",
+          "row_index": 60
+        },
+        {
+          "question_id": "Mercury_7086205",
+          "row_index": 62
+        },
+        {
+          "question_id": "NYSEDREGENTS_2014_8_8",
+          "row_index": 63
+        },
+        {
+          "question_id": "Mercury_7092348",
+          "row_index": 65
+        },
+        {
+          "question_id": "VASoL_2009_5_25",
+          "row_index": 66
+        },
+        {
+          "question_id": "Mercury_SC_406661",
+          "row_index": 68
+        },
+        {
+          "question_id": "NCEOGA_2013_5_51",
+          "row_index": 69
+        },
+        {
+          "question_id": "Mercury_7130498",
+          "row_index": 74
+        },
+        {
+          "question_id": "MCAS_2013_5_17",
+          "row_index": 75
+        },
+        {
+          "question_id": "Mercury_7136623",
+          "row_index": 76
+        },
+        {
+          "question_id": "Mercury_7069003",
+          "row_index": 79
+        },
+        {
+          "question_id": "Mercury_7032288",
+          "row_index": 84
+        },
+        {
+          "question_id": "NYSEDREGENTS_2014_8_25",
+          "row_index": 86
+        },
+        {
+          "question_id": "Mercury_189018",
+          "row_index": 88
+        },
+        {
+          "question_id": "MCAS_2004_5_12",
+          "row_index": 90
+        },
+        {
+          "question_id": "Mercury_7107363",
+          "row_index": 92
+        },
+        {
+          "question_id": "Mercury_7083965",
+          "row_index": 93
+        },
+        {
+          "question_id": "CSZ20680",
+          "row_index": 96
+        },
+        {
+          "question_id": "Mercury_7228568",
+          "row_index": 97
+        },
+        {
+          "question_id": "VASoL_2007_5_26",
+          "row_index": 100
+        },
+        {
+          "question_id": "Mercury_7119805",
+          "row_index": 102
+        },
+        {
+          "question_id": "Mercury_SC_403016",
+          "row_index": 105
+        },
+        {
+          "question_id": "Mercury_7044730",
+          "row_index": 106
+        },
+        {
+          "question_id": "Mercury_7017080",
+          "row_index": 109
+        },
+        {
+          "question_id": "MCAS_2011_5_17662",
+          "row_index": 110
+        },
+        {
+          "question_id": "Mercury_7041580",
+          "row_index": 111
+        },
+        {
+          "question_id": "Mercury_7024378",
+          "row_index": 113
+        },
+        {
+          "question_id": "Mercury_7084123",
+          "row_index": 119
+        },
+        {
+          "question_id": "MDSA_2010_4_7",
+          "row_index": 121
+        },
+        {
+          "question_id": "Mercury_7007665",
+          "row_index": 124
+        },
+        {
+          "question_id": "TIMSS_2011_4_pg72",
+          "row_index": 130
+        },
+        {
+          "question_id": "Mercury_SC_407391",
+          "row_index": 132
+        },
+        {
+          "question_id": "Mercury_7172218",
+          "row_index": 139
+        },
+        {
+          "question_id": "Mercury_7161053",
+          "row_index": 141
+        },
+        {
+          "question_id": "Mercury_7248378",
+          "row_index": 143
+        },
+        {
+          "question_id": "Mercury_7134698",
+          "row_index": 144
+        },
+        {
+          "question_id": "NCEOGA_2013_5_15",
+          "row_index": 146
+        },
+        {
+          "question_id": "Mercury_SC_401137",
+          "row_index": 148
+        },
+        {
+          "question_id": "NYSEDREGENTS_2014_8_2",
+          "row_index": 153
+        },
+        {
+          "question_id": "Mercury_7236128",
+          "row_index": 155
+        },
+        {
+          "question_id": "Mercury_182683",
+          "row_index": 156
+        },
+        {
+          "question_id": "Mercury_7187215",
+          "row_index": 160
+        },
+        {
+          "question_id": "Mercury_7141348",
+          "row_index": 162
+        },
+        {
+          "question_id": "Mercury_SC_400002",
+          "row_index": 164
+        },
+        {
+          "question_id": "Mercury_7228515",
+          "row_index": 171
+        },
+        {
+          "question_id": "AIMS_2008_8_8",
+          "row_index": 172
+        },
+        {
+          "question_id": "Mercury_7013668",
+          "row_index": 175
+        },
+        {
+          "question_id": "Mercury_7037590",
+          "row_index": 181
+        },
+        {
+          "question_id": "MEAP_2005_8_43",
+          "row_index": 184
+        },
+        {
+          "question_id": "Mercury_SC_405952",
+          "row_index": 190
+        },
+        {
+          "question_id": "Mercury_7203245",
+          "row_index": 192
+        },
+        {
+          "question_id": "Mercury_7154490",
+          "row_index": 201
+        },
+        {
+          "question_id": "LEAP__7_10350",
+          "row_index": 206
+        },
+        {
+          "question_id": "NYSEDREGENTS_2014_8_27",
+          "row_index": 207
+        },
+        {
+          "question_id": "Mercury_7205380",
+          "row_index": 209
+        },
+        {
+          "question_id": "Mercury_7072415",
+          "row_index": 210
+        },
+        {
+          "question_id": "ACTAAP_2010_7_11",
+          "row_index": 214
+        },
+        {
+          "question_id": "MEAP_2005_8_34",
+          "row_index": 215
+        },
+        {
+          "question_id": "Mercury_7270410",
+          "row_index": 217
+        },
+        {
+          "question_id": "Mercury_7168648",
+          "row_index": 218
+        },
+        {
+          "question_id": "Mercury_7014070",
+          "row_index": 227
+        },
+        {
+          "question_id": "Mercury_7027615",
+          "row_index": 230
+        },
+        {
+          "question_id": "Mercury_SC_LBS10920",
+          "row_index": 231
+        },
+        {
+          "question_id": "Mercury_7168315",
+          "row_index": 235
+        },
+        {
+          "question_id": "Mercury_7168753",
+          "row_index": 241
+        },
+        {
+          "question_id": "NYSEDREGENTS_2014_8_3",
+          "row_index": 242
+        },
+        {
+          "question_id": "Mercury_7107433",
+          "row_index": 246
+        },
+        {
+          "question_id": "Mercury_7090528",
+          "row_index": 247
+        },
+        {
+          "question_id": "Mercury_7135433",
+          "row_index": 251
+        },
+        {
+          "question_id": "Mercury_SC_405887",
+          "row_index": 258
+        },
+        {
+          "question_id": "Mercury_7221883",
+          "row_index": 262
+        },
+        {
+          "question_id": "Mercury_179533",
+          "row_index": 264
+        },
+        {
+          "question_id": "Mercury_7110933",
+          "row_index": 266
+        },
+        {
+          "question_id": "Mercury_7220500",
+          "row_index": 268
+        },
+        {
+          "question_id": "NYSEDREGENTS_2014_4_11",
+          "row_index": 269
+        },
+        {
+          "question_id": "Mercury_7211085",
+          "row_index": 278
+        },
+        {
+          "question_id": "MCAS_2005_8_30",
+          "row_index": 282
+        },
+        {
+          "question_id": "TIMSS_2007_8_pg96",
+          "row_index": 288
+        },
+        {
+          "question_id": "Mercury_7025165",
+          "row_index": 289
+        },
+        {
+          "question_id": "Mercury_SC_408287",
+          "row_index": 293
+        },
+        {
+          "question_id": "Mercury_7213448",
+          "row_index": 295
+        },
+        {
+          "question_id": "Mercury_7205450",
+          "row_index": 302
+        },
+        {
+          "question_id": "TIMSS_2007_8_pg52",
+          "row_index": 303
+        },
+        {
+          "question_id": "Mercury_SC_415764",
+          "row_index": 304
+        },
+        {
+          "question_id": "Mercury_7176155",
+          "row_index": 308
+        },
+        {
+          "question_id": "ACTAAP_2011_5_7",
+          "row_index": 312
+        },
+        {
+          "question_id": "Mercury_7158865",
+          "row_index": 314
+        },
+        {
+          "question_id": "Mercury_180128",
+          "row_index": 315
+        },
+        {
+          "question_id": "Mercury_7263463",
+          "row_index": 316
+        },
+        {
+          "question_id": "Mercury_7024518",
+          "row_index": 317
+        },
+        {
+          "question_id": "Mercury_7084193",
+          "row_index": 318
+        },
+        {
+          "question_id": "CSZ_2007_5_CSZ10148",
+          "row_index": 322
+        },
+        {
+          "question_id": "Mercury_SC_400054",
+          "row_index": 326
+        },
+        {
+          "question_id": "Mercury_7100415",
+          "row_index": 330
+        },
+        {
+          "question_id": "NYSEDREGENTS_2014_8_6",
+          "row_index": 333
+        },
+        {
+          "question_id": "Mercury_SC_400037",
+          "row_index": 334
+        },
+        {
+          "question_id": "ACTAAP_2011_5_10",
+          "row_index": 336
+        },
+        {
+          "question_id": "Mercury_SC_400303",
+          "row_index": 337
+        },
+        {
+          "question_id": "Mercury_7011025",
+          "row_index": 339
+        },
+        {
+          "question_id": "Mercury_SC_405442",
+          "row_index": 341
+        },
+        {
+          "question_id": "Mercury_7082740",
+          "row_index": 342
+        },
+        {
+          "question_id": "Mercury_7282030",
+          "row_index": 347
+        },
+        {
+          "question_id": "Mercury_SC_400391",
+          "row_index": 351
+        },
+        {
+          "question_id": "Mercury_SC_405526",
+          "row_index": 353
+        },
+        {
+          "question_id": "Mercury_SC_400862",
+          "row_index": 355
+        },
+        {
+          "question_id": "Mercury_7016573",
+          "row_index": 357
+        },
+        {
+          "question_id": "Mercury_SC_415772",
+          "row_index": 358
+        },
+        {
+          "question_id": "Mercury_SC_401367",
+          "row_index": 362
+        },
+        {
+          "question_id": "MDSA_2010_4_13",
+          "row_index": 365
+        },
+        {
+          "question_id": "Mercury_7247905",
+          "row_index": 366
+        },
+        {
+          "question_id": "Mercury_7233783",
+          "row_index": 371
+        },
+        {
+          "question_id": "Mercury_7026600",
+          "row_index": 374
+        },
+        {
+          "question_id": "Mercury_7123480",
+          "row_index": 376
+        },
+        {
+          "question_id": "TIMSS_2011_4_pg90",
+          "row_index": 378
+        },
+        {
+          "question_id": "Mercury_SC_409254",
+          "row_index": 380
+        },
+        {
+          "question_id": "Mercury_7064383",
+          "row_index": 383
+        },
+        {
+          "question_id": "WASL_2004_8_16",
+          "row_index": 395
+        },
+        {
+          "question_id": "MCAS_1998_4_25",
+          "row_index": 401
+        },
+        {
+          "question_id": "Mercury_7271653",
+          "row_index": 403
+        },
+        {
+          "question_id": "MDSA_2011_4_36",
+          "row_index": 404
+        },
+        {
+          "question_id": "MCAS_2005_5_27",
+          "row_index": 406
+        },
+        {
+          "question_id": "Mercury_7245140",
+          "row_index": 410
+        },
+        {
+          "question_id": "NYSEDREGENTS_2014_8_5",
+          "row_index": 411
+        },
+        {
+          "question_id": "Mercury_7183225",
+          "row_index": 413
+        },
+        {
+          "question_id": "Mercury_SC_LBS10789",
+          "row_index": 414
+        },
+        {
+          "question_id": "Mercury_7080500",
+          "row_index": 415
+        },
+        {
+          "question_id": "Mercury_7007893",
+          "row_index": 416
+        },
+        {
+          "question_id": "VASoL_2010_3_5",
+          "row_index": 419
+        },
+        {
+          "question_id": "NYSEDREGENTS_2014_8_22",
+          "row_index": 424
+        },
+        {
+          "question_id": "Mercury_SC_400049",
+          "row_index": 425
+        },
+        {
+          "question_id": "Mercury_7188475",
+          "row_index": 426
+        },
+        {
+          "question_id": "Mercury_SC_400058",
+          "row_index": 428
+        },
+        {
+          "question_id": "MDSA_2010_8_17",
+          "row_index": 433
+        },
+        {
+          "question_id": "ACTAAP_2011_5_12",
+          "row_index": 436
+        },
+        {
+          "question_id": "Mercury_7103338",
+          "row_index": 439
+        },
+        {
+          "question_id": "NYSEDREGENTS_2014_8_7",
+          "row_index": 441
+        },
+        {
+          "question_id": "MEA_2010_8_14-v1",
+          "row_index": 443
+        },
+        {
+          "question_id": "Mercury_7180968",
+          "row_index": 446
+        },
+        {
+          "question_id": "Mercury_7172673",
+          "row_index": 457
+        },
+        {
+          "question_id": "Mercury_7016783",
+          "row_index": 458
+        },
+        {
+          "question_id": "Mercury_7207253",
+          "row_index": 460
+        },
+        {
+          "question_id": "Mercury_SC_400194",
+          "row_index": 463
+        },
+        {
+          "question_id": "Mercury_SC_LBS10612",
+          "row_index": 465
+        },
+        {
+          "question_id": "Mercury_7176085",
+          "row_index": 468
+        },
+        {
+          "question_id": "Mercury_7043593",
+          "row_index": 469
+        },
+        {
+          "question_id": "Mercury_SC_LBS10785",
+          "row_index": 472
+        },
+        {
+          "question_id": "Mercury_192903",
+          "row_index": 474
+        },
+        {
+          "question_id": "Mercury_7082093",
+          "row_index": 475
+        },
+        {
+          "question_id": "NYSEDREGENTS_2014_4_25",
+          "row_index": 480
+        },
+        {
+          "question_id": "Mercury_7250215",
+          "row_index": 483
+        },
+        {
+          "question_id": "Mercury_403682",
+          "row_index": 486
+        },
+        {
+          "question_id": "Mercury_406772",
+          "row_index": 489
+        },
+        {
+          "question_id": "Mercury_7217525",
+          "row_index": 490
+        },
+        {
+          "question_id": "Mercury_7122798",
+          "row_index": 495
+        },
+        {
+          "question_id": "VASoL_2008_3_39",
+          "row_index": 496
+        },
+        {
+          "question_id": "Mercury_SC_400185",
+          "row_index": 499
+        },
+        {
+          "question_id": "Mercury_SC_402159",
+          "row_index": 500
+        },
+        {
+          "question_id": "VASoL_2009_5_31",
+          "row_index": 501
+        },
+        {
+          "question_id": "MCAS_2004_8_24",
+          "row_index": 503
+        },
+        {
+          "question_id": "Mercury_SC_413081",
+          "row_index": 504
+        },
+        {
+          "question_id": "MCAS_1998_4_22",
+          "row_index": 506
+        },
+        {
+          "question_id": "LEAP_2009_8_10431",
+          "row_index": 512
+        },
+        {
+          "question_id": "Mercury_7009940",
+          "row_index": 518
+        },
+        {
+          "question_id": "Mercury_7239645",
+          "row_index": 519
+        },
+        {
+          "question_id": "Mercury_7057610",
+          "row_index": 521
+        },
+        {
+          "question_id": "Mercury_7190015",
+          "row_index": 527
+        },
+        {
+          "question_id": "AIMS_2008_4_17",
+          "row_index": 529
+        },
+        {
+          "question_id": "Mercury_7271618",
+          "row_index": 530
+        },
+        {
+          "question_id": "NCEOGA_2013_8_46",
+          "row_index": 531
+        },
+        {
+          "question_id": "Mercury_7084560",
+          "row_index": 532
+        },
+        {
+          "question_id": "Mercury_7042508",
+          "row_index": 539
+        },
+        {
+          "question_id": "VASoL_2007_3_32",
+          "row_index": 550
+        },
+        {
+          "question_id": "Mercury_SC_416126",
+          "row_index": 551
+        },
+        {
+          "question_id": "Mercury_SC_416133",
+          "row_index": 552
+        },
+        {
+          "question_id": "Mercury_7037415",
+          "row_index": 554
+        },
+        {
+          "question_id": "Mercury_SC_410965",
+          "row_index": 556
+        },
+        {
+          "question_id": "Mercury_404901",
+          "row_index": 561
+        },
+        {
+          "question_id": "Mercury_7193078",
+          "row_index": 569
+        }
+      ]
+    },
+    "PIQA": {
+      "source": {
+        "dataset": "ybisk/piqa",
+        "config": "plain_text",
+        "revision": "2e8ac2dffd59bac8c3c6714948f4c551a0848bb0",
+        "source_repository": "ybisk/ybisk.github.io",
+        "source_revision": "21edab439af693b961be2f069e8690a88d3b4e37",
+        "split": "validation",
+        "split_size": 1838
+      },
+      "questions": [
+        {
+          "question_id": "validation:5",
+          "row_index": 5
+        },
+        {
+          "question_id": "validation:14",
+          "row_index": 14
+        },
+        {
+          "question_id": "validation:37",
+          "row_index": 37
+        },
+        {
+          "question_id": "validation:42",
+          "row_index": 42
+        },
+        {
+          "question_id": "validation:52",
+          "row_index": 52
+        },
+        {
+          "question_id": "validation:60",
+          "row_index": 60
+        },
+        {
+          "question_id": "validation:75",
+          "row_index": 75
+        },
+        {
+          "question_id": "validation:84",
+          "row_index": 84
+        },
+        {
+          "question_id": "validation:85",
+          "row_index": 85
+        },
+        {
+          "question_id": "validation:92",
+          "row_index": 92
+        },
+        {
+          "question_id": "validation:110",
+          "row_index": 110
+        },
+        {
+          "question_id": "validation:112",
+          "row_index": 112
+        },
+        {
+          "question_id": "validation:115",
+          "row_index": 115
+        },
+        {
+          "question_id": "validation:117",
+          "row_index": 117
+        },
+        {
+          "question_id": "validation:129",
+          "row_index": 129
+        },
+        {
+          "question_id": "validation:137",
+          "row_index": 137
+        },
+        {
+          "question_id": "validation:138",
+          "row_index": 138
+        },
+        {
+          "question_id": "validation:144",
+          "row_index": 144
+        },
+        {
+          "question_id": "validation:159",
+          "row_index": 159
+        },
+        {
+          "question_id": "validation:174",
+          "row_index": 174
+        },
+        {
+          "question_id": "validation:182",
+          "row_index": 182
+        },
+        {
+          "question_id": "validation:192",
+          "row_index": 192
+        },
+        {
+          "question_id": "validation:197",
+          "row_index": 197
+        },
+        {
+          "question_id": "validation:200",
+          "row_index": 200
+        },
+        {
+          "question_id": "validation:214",
+          "row_index": 214
+        },
+        {
+          "question_id": "validation:216",
+          "row_index": 216
+        },
+        {
+          "question_id": "validation:221",
+          "row_index": 221
+        },
+        {
+          "question_id": "validation:222",
+          "row_index": 222
+        },
+        {
+          "question_id": "validation:239",
+          "row_index": 239
+        },
+        {
+          "question_id": "validation:244",
+          "row_index": 244
+        },
+        {
+          "question_id": "validation:247",
+          "row_index": 247
+        },
+        {
+          "question_id": "validation:250",
+          "row_index": 250
+        },
+        {
+          "question_id": "validation:251",
+          "row_index": 251
+        },
+        {
+          "question_id": "validation:257",
+          "row_index": 257
+        },
+        {
+          "question_id": "validation:261",
+          "row_index": 261
+        },
+        {
+          "question_id": "validation:271",
+          "row_index": 271
+        },
+        {
+          "question_id": "validation:284",
+          "row_index": 284
+        },
+        {
+          "question_id": "validation:286",
+          "row_index": 286
+        },
+        {
+          "question_id": "validation:289",
+          "row_index": 289
+        },
+        {
+          "question_id": "validation:291",
+          "row_index": 291
+        },
+        {
+          "question_id": "validation:295",
+          "row_index": 295
+        },
+        {
+          "question_id": "validation:298",
+          "row_index": 298
+        },
+        {
+          "question_id": "validation:331",
+          "row_index": 331
+        },
+        {
+          "question_id": "validation:339",
+          "row_index": 339
+        },
+        {
+          "question_id": "validation:354",
+          "row_index": 354
+        },
+        {
+          "question_id": "validation:355",
+          "row_index": 355
+        },
+        {
+          "question_id": "validation:356",
+          "row_index": 356
+        },
+        {
+          "question_id": "validation:369",
+          "row_index": 369
+        },
+        {
+          "question_id": "validation:380",
+          "row_index": 380
+        },
+        {
+          "question_id": "validation:382",
+          "row_index": 382
+        },
+        {
+          "question_id": "validation:402",
+          "row_index": 402
+        },
+        {
+          "question_id": "validation:406",
+          "row_index": 406
+        },
+        {
+          "question_id": "validation:415",
+          "row_index": 415
+        },
+        {
+          "question_id": "validation:423",
+          "row_index": 423
+        },
+        {
+          "question_id": "validation:425",
+          "row_index": 425
+        },
+        {
+          "question_id": "validation:427",
+          "row_index": 427
+        },
+        {
+          "question_id": "validation:444",
+          "row_index": 444
+        },
+        {
+          "question_id": "validation:462",
+          "row_index": 462
+        },
+        {
+          "question_id": "validation:475",
+          "row_index": 475
+        },
+        {
+          "question_id": "validation:497",
+          "row_index": 497
+        },
+        {
+          "question_id": "validation:504",
+          "row_index": 504
+        },
+        {
+          "question_id": "validation:510",
+          "row_index": 510
+        },
+        {
+          "question_id": "validation:517",
+          "row_index": 517
+        },
+        {
+          "question_id": "validation:535",
+          "row_index": 535
+        },
+        {
+          "question_id": "validation:576",
+          "row_index": 576
+        },
+        {
+          "question_id": "validation:597",
+          "row_index": 597
+        },
+        {
+          "question_id": "validation:602",
+          "row_index": 602
+        },
+        {
+          "question_id": "validation:608",
+          "row_index": 608
+        },
+        {
+          "question_id": "validation:619",
+          "row_index": 619
+        },
+        {
+          "question_id": "validation:626",
+          "row_index": 626
+        },
+        {
+          "question_id": "validation:633",
+          "row_index": 633
+        },
+        {
+          "question_id": "validation:657",
+          "row_index": 657
+        },
+        {
+          "question_id": "validation:679",
+          "row_index": 679
+        },
+        {
+          "question_id": "validation:681",
+          "row_index": 681
+        },
+        {
+          "question_id": "validation:687",
+          "row_index": 687
+        },
+        {
+          "question_id": "validation:705",
+          "row_index": 705
+        },
+        {
+          "question_id": "validation:731",
+          "row_index": 731
+        },
+        {
+          "question_id": "validation:751",
+          "row_index": 751
+        },
+        {
+          "question_id": "validation:757",
+          "row_index": 757
+        },
+        {
+          "question_id": "validation:760",
+          "row_index": 760
+        },
+        {
+          "question_id": "validation:773",
+          "row_index": 773
+        },
+        {
+          "question_id": "validation:782",
+          "row_index": 782
+        },
+        {
+          "question_id": "validation:794",
+          "row_index": 794
+        },
+        {
+          "question_id": "validation:797",
+          "row_index": 797
+        },
+        {
+          "question_id": "validation:823",
+          "row_index": 823
+        },
+        {
+          "question_id": "validation:830",
+          "row_index": 830
+        },
+        {
+          "question_id": "validation:843",
+          "row_index": 843
+        },
+        {
+          "question_id": "validation:847",
+          "row_index": 847
+        },
+        {
+          "question_id": "validation:852",
+          "row_index": 852
+        },
+        {
+          "question_id": "validation:860",
+          "row_index": 860
+        },
+        {
+          "question_id": "validation:862",
+          "row_index": 862
+        },
+        {
+          "question_id": "validation:879",
+          "row_index": 879
+        },
+        {
+          "question_id": "validation:883",
+          "row_index": 883
+        },
+        {
+          "question_id": "validation:886",
+          "row_index": 886
+        },
+        {
+          "question_id": "validation:891",
+          "row_index": 891
+        },
+        {
+          "question_id": "validation:895",
+          "row_index": 895
+        },
+        {
+          "question_id": "validation:901",
+          "row_index": 901
+        },
+        {
+          "question_id": "validation:909",
+          "row_index": 909
+        },
+        {
+          "question_id": "validation:922",
+          "row_index": 922
+        },
+        {
+          "question_id": "validation:924",
+          "row_index": 924
+        },
+        {
+          "question_id": "validation:935",
+          "row_index": 935
+        },
+        {
+          "question_id": "validation:950",
+          "row_index": 950
+        },
+        {
+          "question_id": "validation:951",
+          "row_index": 951
+        },
+        {
+          "question_id": "validation:971",
+          "row_index": 971
+        },
+        {
+          "question_id": "validation:972",
+          "row_index": 972
+        },
+        {
+          "question_id": "validation:987",
+          "row_index": 987
+        },
+        {
+          "question_id": "validation:990",
+          "row_index": 990
+        },
+        {
+          "question_id": "validation:1000",
+          "row_index": 1000
+        },
+        {
+          "question_id": "validation:1009",
+          "row_index": 1009
+        },
+        {
+          "question_id": "validation:1023",
+          "row_index": 1023
+        },
+        {
+          "question_id": "validation:1033",
+          "row_index": 1033
+        },
+        {
+          "question_id": "validation:1041",
+          "row_index": 1041
+        },
+        {
+          "question_id": "validation:1044",
+          "row_index": 1044
+        },
+        {
+          "question_id": "validation:1046",
+          "row_index": 1046
+        },
+        {
+          "question_id": "validation:1055",
+          "row_index": 1055
+        },
+        {
+          "question_id": "validation:1076",
+          "row_index": 1076
+        },
+        {
+          "question_id": "validation:1127",
+          "row_index": 1127
+        },
+        {
+          "question_id": "validation:1129",
+          "row_index": 1129
+        },
+        {
+          "question_id": "validation:1136",
+          "row_index": 1136
+        },
+        {
+          "question_id": "validation:1143",
+          "row_index": 1143
+        },
+        {
+          "question_id": "validation:1148",
+          "row_index": 1148
+        },
+        {
+          "question_id": "validation:1153",
+          "row_index": 1153
+        },
+        {
+          "question_id": "validation:1155",
+          "row_index": 1155
+        },
+        {
+          "question_id": "validation:1165",
+          "row_index": 1165
+        },
+        {
+          "question_id": "validation:1168",
+          "row_index": 1168
+        },
+        {
+          "question_id": "validation:1171",
+          "row_index": 1171
+        },
+        {
+          "question_id": "validation:1189",
+          "row_index": 1189
+        },
+        {
+          "question_id": "validation:1205",
+          "row_index": 1205
+        },
+        {
+          "question_id": "validation:1214",
+          "row_index": 1214
+        },
+        {
+          "question_id": "validation:1222",
+          "row_index": 1222
+        },
+        {
+          "question_id": "validation:1226",
+          "row_index": 1226
+        },
+        {
+          "question_id": "validation:1245",
+          "row_index": 1245
+        },
+        {
+          "question_id": "validation:1249",
+          "row_index": 1249
+        },
+        {
+          "question_id": "validation:1259",
+          "row_index": 1259
+        },
+        {
+          "question_id": "validation:1292",
+          "row_index": 1292
+        },
+        {
+          "question_id": "validation:1314",
+          "row_index": 1314
+        },
+        {
+          "question_id": "validation:1317",
+          "row_index": 1317
+        },
+        {
+          "question_id": "validation:1318",
+          "row_index": 1318
+        },
+        {
+          "question_id": "validation:1320",
+          "row_index": 1320
+        },
+        {
+          "question_id": "validation:1325",
+          "row_index": 1325
+        },
+        {
+          "question_id": "validation:1326",
+          "row_index": 1326
+        },
+        {
+          "question_id": "validation:1338",
+          "row_index": 1338
+        },
+        {
+          "question_id": "validation:1343",
+          "row_index": 1343
+        },
+        {
+          "question_id": "validation:1345",
+          "row_index": 1345
+        },
+        {
+          "question_id": "validation:1355",
+          "row_index": 1355
+        },
+        {
+          "question_id": "validation:1361",
+          "row_index": 1361
+        },
+        {
+          "question_id": "validation:1367",
+          "row_index": 1367
+        },
+        {
+          "question_id": "validation:1370",
+          "row_index": 1370
+        },
+        {
+          "question_id": "validation:1377",
+          "row_index": 1377
+        },
+        {
+          "question_id": "validation:1382",
+          "row_index": 1382
+        },
+        {
+          "question_id": "validation:1394",
+          "row_index": 1394
+        },
+        {
+          "question_id": "validation:1405",
+          "row_index": 1405
+        },
+        {
+          "question_id": "validation:1425",
+          "row_index": 1425
+        },
+        {
+          "question_id": "validation:1426",
+          "row_index": 1426
+        },
+        {
+          "question_id": "validation:1427",
+          "row_index": 1427
+        },
+        {
+          "question_id": "validation:1430",
+          "row_index": 1430
+        },
+        {
+          "question_id": "validation:1480",
+          "row_index": 1480
+        },
+        {
+          "question_id": "validation:1485",
+          "row_index": 1485
+        },
+        {
+          "question_id": "validation:1490",
+          "row_index": 1490
+        },
+        {
+          "question_id": "validation:1501",
+          "row_index": 1501
+        },
+        {
+          "question_id": "validation:1522",
+          "row_index": 1522
+        },
+        {
+          "question_id": "validation:1526",
+          "row_index": 1526
+        },
+        {
+          "question_id": "validation:1527",
+          "row_index": 1527
+        },
+        {
+          "question_id": "validation:1539",
+          "row_index": 1539
+        },
+        {
+          "question_id": "validation:1543",
+          "row_index": 1543
+        },
+        {
+          "question_id": "validation:1544",
+          "row_index": 1544
+        },
+        {
+          "question_id": "validation:1562",
+          "row_index": 1562
+        },
+        {
+          "question_id": "validation:1576",
+          "row_index": 1576
+        },
+        {
+          "question_id": "validation:1588",
+          "row_index": 1588
+        },
+        {
+          "question_id": "validation:1601",
+          "row_index": 1601
+        },
+        {
+          "question_id": "validation:1606",
+          "row_index": 1606
+        },
+        {
+          "question_id": "validation:1608",
+          "row_index": 1608
+        },
+        {
+          "question_id": "validation:1611",
+          "row_index": 1611
+        },
+        {
+          "question_id": "validation:1615",
+          "row_index": 1615
+        },
+        {
+          "question_id": "validation:1623",
+          "row_index": 1623
+        },
+        {
+          "question_id": "validation:1635",
+          "row_index": 1635
+        },
+        {
+          "question_id": "validation:1641",
+          "row_index": 1641
+        },
+        {
+          "question_id": "validation:1645",
+          "row_index": 1645
+        },
+        {
+          "question_id": "validation:1646",
+          "row_index": 1646
+        },
+        {
+          "question_id": "validation:1662",
+          "row_index": 1662
+        },
+        {
+          "question_id": "validation:1672",
+          "row_index": 1672
+        },
+        {
+          "question_id": "validation:1673",
+          "row_index": 1673
+        },
+        {
+          "question_id": "validation:1678",
+          "row_index": 1678
+        },
+        {
+          "question_id": "validation:1686",
+          "row_index": 1686
+        },
+        {
+          "question_id": "validation:1692",
+          "row_index": 1692
+        },
+        {
+          "question_id": "validation:1730",
+          "row_index": 1730
+        },
+        {
+          "question_id": "validation:1732",
+          "row_index": 1732
+        },
+        {
+          "question_id": "validation:1748",
+          "row_index": 1748
+        },
+        {
+          "question_id": "validation:1753",
+          "row_index": 1753
+        },
+        {
+          "question_id": "validation:1772",
+          "row_index": 1772
+        },
+        {
+          "question_id": "validation:1773",
+          "row_index": 1773
+        },
+        {
+          "question_id": "validation:1776",
+          "row_index": 1776
+        },
+        {
+          "question_id": "validation:1784",
+          "row_index": 1784
+        },
+        {
+          "question_id": "validation:1789",
+          "row_index": 1789
+        },
+        {
+          "question_id": "validation:1792",
+          "row_index": 1792
+        },
+        {
+          "question_id": "validation:1795",
+          "row_index": 1795
+        },
+        {
+          "question_id": "validation:1800",
+          "row_index": 1800
+        },
+        {
+          "question_id": "validation:1807",
+          "row_index": 1807
+        },
+        {
+          "question_id": "validation:1819",
+          "row_index": 1819
+        },
+        {
+          "question_id": "validation:1822",
+          "row_index": 1822
+        }
+      ]
+    }
+  }
+}
